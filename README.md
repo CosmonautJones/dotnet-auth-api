@@ -10,8 +10,8 @@ A modern, secure authentication system built with .NET 8, featuring JWT tokens, 
 - **🌐 Web Interface**: Beautiful, responsive UI for easy interaction
 - **📚 API Documentation**: Interactive Swagger documentation
 - **🗄️ Database**: SQLite with Entity Framework Core
-- **🧪 Test-Driven Development**: Comprehensive test suite
-- **🚀 Easy Deployment**: Simple batch files for quick startup
+- **🧪 Automated tests**: Scaffolded (`AuthAPI.Tests.csproj`) — suite not implemented yet
+- **🚀 Easy local start**: Batch files for quick startup
 
 ## 🚀 Quick Start
 
@@ -170,10 +170,15 @@ The web interface includes built-in testing tools:
 2. Try the "Try Authentication" feature
 3. Use the API testing section
 
-### Automated Tests (Coming Soon)
+### Automated tests (coming soon)
+`AuthAPI.Tests.csproj` is wired (xUnit, Moq, FluentAssertions, AspNetCore.Mvc.Testing) but there are no test classes yet — `dotnet test` will not exercise the API until those land.
+
+### Smoke script (manual)
+With the API already running:
 ```bash
-dotnet test
+pwsh ./test-basic.ps1
 ```
+Hits health + password-hash endpoints only. Not a substitute for an automated suite.
 
 ## 📁 Project Structure
 
@@ -236,7 +241,7 @@ dotnet run --project AuthAPI.csproj
 - **Responsive Layout**: Works on desktop, tablet, and mobile
 - **Beautiful Animations**: Smooth transitions and hover effects
 - **Professional Styling**: Clean, modern interface
-- **Accessibility**: WCAG compliant design
+- **Keyboard / contrast**: Not WCAG-audited — treat as a demo UI, not a compliance claim
 
 ### User Experience
 - **Real-time Feedback**: Instant validation and notifications
@@ -251,6 +256,8 @@ dotnet run --project AuthAPI.csproj
 - **Debug Information**: Helpful development tools
 
 ## 🔒 Production Considerations
+
+This project is a learning / portfolio demo. Do **not** treat it as production-ready until the checklist below is actually completed.
 
 ### Security Checklist
 - [ ] Change default JWT secret key
@@ -284,10 +291,10 @@ dotnet run --project AuthAPI.csproj
 ## 🎉 Success!
 
 Your authentication API is now running with:
-- ✅ Secure JWT authentication
-- ✅ Beautiful web interface
-- ✅ Role-based authorization
-- ✅ Interactive API documentation
-- ✅ Production-ready architecture
+- ✅ JWT authentication + refresh tokens
+- ✅ Web UI for register / login / profile
+- ✅ Role-based authorization (Admin / User)
+- ✅ Interactive Swagger docs
+- ⚠️ Not production-hardened yet — see the checklist above
 
-Visit https://localhost:7001 to start using your authentication system!
+Visit https://localhost:7001 to start using the system.
