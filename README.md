@@ -1,17 +1,17 @@
 # 🔐 .NET Authentication API with Web UI
 
-A modern, secure authentication system built with .NET 8, featuring JWT tokens, role-based authorization, and an intuitive web interface.
+A .NET 8 JWT auth demo with role-based authorization and a simple web UI — learning / portfolio sample, not a hardened product.
 
 ## ✨ Features
 
-- **🔒 Secure Authentication**: JWT tokens with BCrypt password hashing
+- **🔒 Authentication**: JWT access tokens with BCrypt password hashing
 - **👥 Role-Based Authorization**: Admin and User roles with proper access control
-- **🔄 Token Refresh**: Secure refresh token mechanism
-- **🌐 Web Interface**: Beautiful, responsive UI for easy interaction
+- **🔄 Token Refresh**: Refresh tokens stored in SQLite (revocable)
+- **🌐 Web Interface**: Responsive demo UI for register / login / profile
 - **📚 API Documentation**: Interactive Swagger documentation
 - **🗄️ Database**: SQLite with Entity Framework Core
-- **🧪 Test-Driven Development**: Comprehensive test suite
-- **🚀 Easy Deployment**: Simple batch files for quick startup
+- **🧪 Automated tests**: Scaffolded (`AuthAPI.Tests.csproj`) — suite not implemented yet
+- **🚀 Easy local start**: Batch files for quick startup
 
 ## 🚀 Quick Start
 
@@ -51,7 +51,7 @@ The web UI provides an intuitive interface for:
 
 ### 🔐 Authentication
 - **User Registration**: Create new accounts with form validation
-- **User Login**: Secure login with username/email
+- **User Login**: Login with username or email
 - **Profile Management**: View and manage user information
 - **Session Management**: Automatic token handling
 
@@ -117,26 +117,26 @@ The system uses SQLite with the following tables:
 - **Users**: User accounts and profile information
 - **Roles**: Admin and User roles
 - **UserRoles**: Many-to-many relationship between users and roles
-- **RefreshTokens**: Secure refresh tokens for extended sessions
+- **RefreshTokens**: Refresh tokens for extended sessions
 
 ## 🛡️ Security Features
 
 ### Password Security
-- **BCrypt Hashing**: Industry-standard password encryption
+- **BCrypt Hashing**: Password hashing (not reversible encryption)
 - **Salt Generation**: Unique salt for each password
 - **Minimum Requirements**: 6+ characters (configurable)
 
 ### JWT Security
 - **Short-lived Access Tokens**: 15 minutes (development: 60 minutes)
-- **Secure Refresh Tokens**: 7 days (development: 30 days)
+- **Refresh Tokens**: 7 days (development: 30 days)
 - **Token Revocation**: Individual and bulk token invalidation
 - **Claims-based Authorization**: Role and user information in tokens
 
 ### API Security
 - **HTTPS Enforcement**: All communication encrypted
 - **CORS Configuration**: Proper cross-origin setup
-- **Input Validation**: Comprehensive request validation
-- **Error Handling**: Secure error responses without data leakage
+- **Input Validation**: FluentValidation on request DTOs
+- **Error Handling**: Generic client error responses (not audited for leakage)
 
 ## 🔧 Configuration
 
@@ -170,10 +170,15 @@ The web interface includes built-in testing tools:
 2. Try the "Try Authentication" feature
 3. Use the API testing section
 
-### Automated Tests (Coming Soon)
+### Automated tests (coming soon)
+`AuthAPI.Tests.csproj` is wired (xUnit, Moq, FluentAssertions, AspNetCore.Mvc.Testing) but there are no test classes yet — `dotnet test` will not exercise the API until those land.
+
+### Smoke script (manual)
+With the API already running:
 ```bash
-dotnet test
+pwsh ./test-basic.ps1
 ```
+Hits health + password-hash endpoints only. Not a substitute for an automated suite.
 
 ## 📁 Project Structure
 
@@ -234,9 +239,9 @@ dotnet run --project AuthAPI.csproj
 
 ### Modern Design
 - **Responsive Layout**: Works on desktop, tablet, and mobile
-- **Beautiful Animations**: Smooth transitions and hover effects
-- **Professional Styling**: Clean, modern interface
-- **Accessibility**: WCAG compliant design
+- **Animations**: CSS transitions and hover effects
+- **Styling**: Simple demo stylesheet
+- **Keyboard / contrast**: Not WCAG-audited — treat as a demo UI, not a compliance claim
 
 ### User Experience
 - **Real-time Feedback**: Instant validation and notifications
@@ -251,6 +256,8 @@ dotnet run --project AuthAPI.csproj
 - **Debug Information**: Helpful development tools
 
 ## 🔒 Production Considerations
+
+This project is a learning / portfolio demo. Do **not** treat it as production-ready until the checklist below is actually completed.
 
 ### Security Checklist
 - [ ] Change default JWT secret key
@@ -284,10 +291,10 @@ dotnet run --project AuthAPI.csproj
 ## 🎉 Success!
 
 Your authentication API is now running with:
-- ✅ Secure JWT authentication
-- ✅ Beautiful web interface
-- ✅ Role-based authorization
-- ✅ Interactive API documentation
-- ✅ Production-ready architecture
+- ✅ JWT authentication + refresh tokens
+- ✅ Web UI for register / login / profile
+- ✅ Role-based authorization (Admin / User)
+- ✅ Interactive Swagger docs
+- ⚠️ Not production-hardened yet — see the checklist above
 
-Visit https://localhost:7001 to start using your authentication system!
+Visit https://localhost:7001 to start using the system.
